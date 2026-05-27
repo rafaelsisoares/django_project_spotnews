@@ -44,7 +44,7 @@ INSTALLED_APPS = [
     "django_extensions",
     "news",
     "news_rest",
-    "rest_framework"
+    "rest_framework",
 ]
 
 MIDDLEWARE = [
