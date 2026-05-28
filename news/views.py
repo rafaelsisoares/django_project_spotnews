@@ -11,5 +11,6 @@ def index(request):
 
 def news_details(request, id):
     news = News.objects.get(id)
+    news.created_at = news.created_at.strftime("%d/%m/%Y")
     context = {"news": news}
     return render(request, "news_details.html", context)
