@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
 Página Inicial
@@ -15,6 +16,7 @@ Página Inicial
 <div>
     <h2 class="news-title">{{ article.title }}</h2>
     <span class="news-date">{{ article.created_at }}</span>
-    <img src="{% static '{{ article.image }}' %}" alt="Imagem da noticia">
+    <img src="{% static article.image.url %}" alt="Imagem da noticia">
 </div>
+{% endfor %}
 {% endblock %}
