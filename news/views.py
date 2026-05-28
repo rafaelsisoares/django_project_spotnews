@@ -4,4 +4,6 @@ from .models import News
 
 def index(request):
     context = News.objects.all()
-    return render(request, "home.html", context)
+    for item in context:
+        item.created_at = item.created_at.strftime("%d/%m/%Y")
+    return render(request, "home.html", {"news": context})
