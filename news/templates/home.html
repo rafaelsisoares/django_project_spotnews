@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Página Inicial
+{% endblock %}
+
+{% block header %}
+<li>
+    <a href="{% url 'home-page' %}">Home</a>
+</li>
+{% endblock %}
+
+{% block content %}
+{% for article in news %}
+<div>
+    <h2 class="news-title">{{ article.title }}</h2>
+    <span class="news-date">{{ article.created_at }}</span>
+    <img src="{% static '{{ article.image }}' %}" alt="Imagem da noticia">
+</div>
+{% endblock %}
