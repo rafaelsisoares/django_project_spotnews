@@ -1,4 +1,5 @@
 from django.db import models
+from .validators import validate_news_title, validate_content
 
 
 class Category(models.Model):
@@ -16,3 +17,22 @@ class User(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class News(models.Model):
+    title = models.CharField(
+        max_length=200,
+        validators=[validate_content, validate_news_title]
+    )
+    content = models.TextField(validators=[validate_content], default="")
+    author = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="news"
+    )
+    created_at = models.DateField()
+    image = models.ImageField(upload_to="img/", blank=True)
+    categories = models.ManyToManyField(Category, related_name="news")
+
+    def __str__(self):
+        return self.title
