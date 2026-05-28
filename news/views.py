@@ -7,3 +7,9 @@ def index(request):
     for item in context:
         item.created_at = item.created_at.strftime("%d/%m/%Y")
     return render(request, "home.html", {"news": context})
+
+
+def news_details(request, id):
+    news = News.objects.get(id)
+    context = {"news": news}
+    return render(request, "news_details.html", context)
