@@ -15,7 +15,7 @@ Página de Detalhes da Notícia
 <section>
     <h1>{{ news.title }}</h1>
     <p class="news-content">{{ news.content }}</p>
-    {% for category in news.categories %}
+    {% for category in news.categories.all %}
     <span class="news-categories">{{ category }}</span>
     {% endfor %}
     <span class="news-author">{{ news.author }}</span>
