@@ -5,12 +5,6 @@
 Página Inicial
 {% endblock %}
 
-{% block header %}
-<li>
-    <a href="{% url 'home-page' %}">Home</a>
-</li>
-{% endblock %}
-
 {% block content %}
 {% for article in news %}
 <div>
