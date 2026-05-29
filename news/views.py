@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404
-from .models import News
+from .models import News, Category
+from .forms import CreateCategoryForm
 
 
 def index(request):
@@ -14,3 +15,16 @@ def news_details(request, news_id):
     news.created_at = news.created_at.strftime("%d/%m/%Y")
     context = {"news": news}
     return render(request, "news_details.html", context)
+
+
+def create_category(request):
+    form = CreateCategoryForm()
+
+    if request.method == "POST":
+        form = CreateCategoryForm(request.POST)
+
+        if form.is_valid():
+            Category.objects.create(**form.cleaned_data)
+
+    context = {"form": form}
+    return render(request, "categories_form.html", context)
