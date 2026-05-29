@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import News, Category
 from .forms import CreateCategoryForm
 
@@ -25,6 +25,6 @@ def create_category(request):
 
         if form.is_valid():
             Category.objects.create(**form.cleaned_data)
-
+            return redirect("home-page")
     context = {"form": form}
     return render(request, "categories_form.html", context)
