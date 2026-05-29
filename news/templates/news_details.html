@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Página de Detalhes da Notícia
+{% endblock %}
+
+{% block header %}
+<li>
+    <a href="{% url 'home-page' %}">Home</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<section>
+    <h1>{{ news.title }}</h1>
+    <p class="news-content">{{ news.content }}</p>
+    {% for category in news.categories %}
+    <span class="news-categories">{{ category }}</span>
+    {% endfor %}
+    <span class="news-author">{{ news.author }}</span>
+    <img src="{% static news.image.url %}" alt="Imagem da notícia">
+    <p>{{ news.created_at }}</p>
+</section>
+{% endblock %}
