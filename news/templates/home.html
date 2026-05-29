@@ -14,9 +14,11 @@ Página Inicial
 {% block content %}
 {% for article in news %}
 <div>
-    <h2 class="news-title">{{ article.title }}</h2>
-    <span class="news-date">{{ article.created_at }}</span>
-    <img src="{% static article.image.url %}" alt="Imagem da noticia">
+    <a href="{% url 'news-details-page' article.id %}">
+        <h2 class="news-title">{{ article.title }}</h2>
+        <span class="news-date">{{ article.created_at }}</span>
+        <img src="{% static article.image.url %}" alt="Imagem da noticia">
+    </a>
 </div>
 {% endfor %}
 {% endblock %}
