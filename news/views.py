@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import News, Category
-from .forms import CreateCategoryForm
+from .forms import CreateCategoryForm, CreateNewsForm
 
 
 def index(request):
@@ -28,3 +28,18 @@ def create_category(request):
             return redirect("home-page")
     context = {"form": form}
     return render(request, "categories_form.html", context)
+
+
+def create_news(request):
+    form = CreateNewsForm()
+
+    if request.method == "POST":
+        form = CreateNewsForm(request.POST, request.FILES)
+        print(request)
+
+        if form.is_valid():
+            form.save()
+            return redirect("home-page")
+
+    context = {"form": form}
+    return render(request, "news_form.html", context)
