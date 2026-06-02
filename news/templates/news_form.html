@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Formulário para Nova Notícia
+{% endblock %}
+
+{% block header %}
+<li>
+    <a href="{% url 'categories-form' %}">Cadastrar Categorias</a>
+</li>
+<li>
+    <a href="{% url 'news-form' %}">Cadastrar Notícias</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<form action="/news/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}
